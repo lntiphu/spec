@@ -1,4 +1,22 @@
 // Escape HTML safely
+// Set this when the static frontend is hosted on GitHub Pages.
+// Example: window.API_BASE_URL = 'https://your-backend.onrender.com';
+const API_BASE_URL = (window.API_BASE_URL || '').replace(/\/+$/, '');
+function apiUrl(path) { return `${API_BASE_URL}${path}`; }
+
+async function fetchJson(path, options = {}) {
+  const res = await fetch(apiUrl(path), options);
+  const type = res.headers.get('content-type') || '';
+  if (!type.includes('application/json')) {
+    throw new Error(API_BASE_URL
+      ? `Backend không trả JSON (HTTP ${res.status}). Kiểm tra URL backend: ${API_BASE_URL}`
+      : 'Frontend đang chạy trên GitHub Pages nhưng chưa cấu hình backend API. Hãy chạy local hoặc đặt API_BASE_URL.');
+  }
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
 function esc(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -33,8 +51,7 @@ document.querySelectorAll('.nav-tab[data-tab]').forEach((btn) => {
 // Load brands for dropdown
 async function loadBrands() {
   try {
-    const res = await fetch('/api/brands');
-    const data = await res.json();
+    const data = await fetchJson('/api/brands');
     const lookupSelect = document.getElementById('lookupBrandSelect');
     (data.brands || []).forEach((b) => {
       const opt = document.createElement('option');
@@ -133,14 +150,11 @@ document.getElementById('officialLookupForm').addEventListener('submit', async (
   resultEl.classList.add('hidden');
 
   try {
-    const res = await fetch('/api/lookup-official', {
+    const data = await fetchJson('/api/lookup-official', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ modelCode, brand })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Lỗi tra cứu');
-
     renderLookupResult(data);
     resultEl.classList.remove('hidden');
   } catch (err) {
@@ -296,13 +310,11 @@ async function handleFollowUpSubmit(e) {
   );
 
   try {
-    const res = await fetch('/api/ask', {
+    const data = await fetchJson('/api/ask', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question, deviceId: currentLookedUpDevice.id })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Không thể kiểm tra thông số lúc này.');
     loadingMsg.querySelector('.msg-bubble').innerHTML = renderQaAnswer(data);
   } catch (err) {
     loadingMsg.querySelector('.msg-bubble').innerHTML = `❌ Lỗi: ${esc(err.message)}`;
@@ -385,13 +397,11 @@ document.getElementById('qaForm').addEventListener('submit', async (e) => {
   );
 
   try {
-    const res = await fetch('/api/ask', {
+    const data = await fetchJson('/api/ask', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Không thể kiểm tra thông số lúc này.');
     loadingMsg.querySelector('.msg-bubble').innerHTML = renderQaAnswer(data);
   } catch (err) {
     loadingMsg.querySelector('.msg-bubble').innerHTML = `❌ Có lỗi xảy ra: ${esc(err.message)}`;
@@ -410,8 +420,7 @@ let draftProviders = [];
 
 async function loadAiConfig() {
   try {
-    const res = await fetch('/api/llm/config');
-    aiConfigState = await res.json();
+    aiConfigState = await fetchJson('/api/llm/config');
     updateAiStatusDot();
   } catch (e) {
     console.error(e);
@@ -554,7 +563,7 @@ async function testProviderRow(idx) {
   box.classList.remove('hidden');
 
   try {
-    const res = await fetch('/api/llm/test', {
+    const data = await fetchJson('/api/llm/test', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -565,8 +574,7 @@ async function testProviderRow(idx) {
         apiKey: p.pendingKey ? p.pendingKey : (p.hasKey ? '__KEEP__' : '')
       })
     });
-    const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(data.error || 'Kết nối thất bại');
+    if (!data.ok) throw new Error(data.error || 'Kết nối thất bại');
     p.health = { status: 'ok', lastLatencyMs: data.latencyMs, lastError: null };
     renderProviderList();
     box.className = 'ai-test-box ok';
@@ -589,8 +597,7 @@ async function probeAllAiProviders() {
   box.classList.remove('hidden');
 
   try {
-    const res = await fetch('/api/llm/probe-all', { method: 'POST' });
-    const data = await res.json();
+    const data = await fetchJson('/api/llm/probe-all', { method: 'POST' });
     aiConfigState = data.config;
     draftProviders = (aiConfigState.providers || []).map((p) => ({ ...p, pendingKey: '' }));
     renderProviderList();
@@ -629,13 +636,11 @@ document.getElementById('aiConfigForm').addEventListener('submit', async (e) => 
       }))
     };
 
-    const res = await fetch('/api/llm/config', {
+    const data = await fetchJson('/api/llm/config', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Lỗi lưu cấu hình');
     aiConfigState = data.config;
     updateAiStatusDot();
     showToast(`✅ Đã lưu chuỗi Auto-Failover (${aiConfigState.activeCount} nguồn sẵn sàng)!`);
