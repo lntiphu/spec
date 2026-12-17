@@ -1,0 +1,236 @@
+{
+  "enabled": true,
+  "autoFailover": true,
+  "providers": [
+    {
+      "id": "gemini",
+      "name": "Google Gemini (Free Tier)",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "model": "gemini-2.5-flash",
+      "models": [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-2.0-flash"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "AIzaSy...",
+      "docUrl": "https://aistudio.google.com/apikey",
+      "enabled": true,
+      "apiKey": ""
+    },
+    {
+      "id": "freellmapi",
+      "name": "FreeLLMAPI Router (Local)",
+      "baseUrl": "http://localhost:3001/v1",
+      "model": "auto",
+      "models": [
+        "auto",
+        "auto:smart",
+        "auto:fast"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "freellmapi-...",
+      "docUrl": "https://github.com/tashfeenahmed/freellmapi",
+      "enabled": true,
+      "apiKey": ""
+    },
+    {
+      "id": "groq",
+      "name": "Groq (Free Tier — Siêu nhanh)",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "model": "llama-3.3-70b-versatile",
+      "models": [
+        "llama-3.3-70b-versatile",
+        "llama-3.1-8b-instant",
+        "qwen/qwen3-32b"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "gsk_...",
+      "docUrl": "https://console.groq.com/keys",
+      "enabled": true,
+      "apiKey": ""
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter (Free Models)",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "model": "openrouter/free",
+      "models": [
+        "openrouter/free",
+        "meta-llama/llama-3.3-70b-instruct:free",
+        "google/gemma-3-27b-it:free"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "sk-or-v1-...",
+      "docUrl": "https://openrouter.ai/keys",
+      "enabled": true,
+      "apiKey": ""
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras (Free Tier)",
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "model": "llama-3.3-70b",
+      "models": [
+        "llama-3.3-70b",
+        "llama3.1-8b"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "csk-...",
+      "docUrl": "https://cloud.cerebras.ai/",
+      "enabled": true,
+      "apiKey": ""
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral (Free Tier)",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "model": "mistral-small-latest",
+      "models": [
+        "mistral-small-latest",
+        "open-mistral-nemo"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "Mistral API key...",
+      "docUrl": "https://console.mistral.ai/api-keys",
+      "enabled": true,
+      "apiKey": ""
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA NIM (Free Tier)",
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "model": "meta/llama-3.3-70b-instruct",
+      "models": [
+        "meta/llama-3.3-70b-instruct",
+        "deepseek-ai/deepseek-r1"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "nvapi-...",
+      "docUrl": "https://build.nvidia.com/",
+      "enabled": true,
+      "apiKey": ""
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama (Local — Không cần Key)",
+      "baseUrl": "http://localhost:11434/v1",
+      "model": "llama3.2",
+      "models": [
+        "llama3.2",
+        "qwen2.5:7b",
+        "gemma3:4b"
+      ],
+      "chatOnly": false,
+      "needsKey": false,
+      "keyPlaceholder": "Không cần key",
+      "docUrl": "https://ollama.com/",
+      "enabled": true,
+      "apiKey": ""
+    },
+    {
+      "id": "pollinations",
+      "name": "Pollinations Free AI (Tự động — Không cần Key)",
+      "baseUrl": "https://text.pollinations.ai/v1",
+      "model": "openai",
+      "models": [
+        "openai",
+        "gpt-oss"
+      ],
+      "chatOnly": false,
+      "needsKey": false,
+      "keyPlaceholder": "Không cần key (tự động dự phòng cho Chat)",
+      "docUrl": "https://enter.pollinations.ai/",
+      "enabled": true,
+      "apiKey": ""
+    },
+    {
+      "id": "llm7",
+      "name": "LLM7.io (Free Tier)",
+      "baseUrl": "https://api.llm7.io/v1",
+      "model": "Qwen3.8-Flash",
+      "models": [
+        "Qwen3.8-Flash",
+        "Inkling-Small"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "API key miễn phí từ llm7.io...",
+      "docUrl": "https://llm7.io/",
+      "enabled": true,
+      "apiKey": ""
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Workers AI (Free Tier)",
+      "baseUrl": "https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/v1",
+      "model": "@cf/meta/llama-3.1-8b-instruct",
+      "models": [
+        "@cf/meta/llama-3.1-8b-instruct",
+        "@cf/qwen/qwen1.5-14b-chat-awq"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "Cloudflare API token...",
+      "docUrl": "https://developers.cloudflare.com/workers-ai/get-started/rest-api/",
+      "enabled": false,
+      "apiKey": ""
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face Inference (Free Tier)",
+      "baseUrl": "https://router.huggingface.co/v1",
+      "model": "Qwen/Qwen2.5-72B-Instruct",
+      "models": [
+        "Qwen/Qwen2.5-72B-Instruct",
+        "meta-llama/Llama-3.1-8B-Instruct"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "hf_...",
+      "docUrl": "https://huggingface.co/settings/tokens",
+      "enabled": false,
+      "apiKey": ""
+    },
+    {
+      "id": "zhipu",
+      "name": "Z.ai / Zhipu (Free Tier)",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "model": "glm-4-flash",
+      "models": [
+        "glm-4-flash",
+        "glm-4.5-flash"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "Zhipu API key...",
+      "docUrl": "https://open.bigmodel.cn/usercenter/apikeys",
+      "enabled": false,
+      "apiKey": ""
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode Zen (Free Models)",
+      "baseUrl": "https://opencode.ai/zen/v1",
+      "model": "auto",
+      "models": [
+        "auto",
+        "big-pickle",
+        "gpt-5-nano"
+      ],
+      "chatOnly": false,
+      "needsKey": true,
+      "keyPlaceholder": "OpenCode API key...",
+      "docUrl": "https://opencode.ai/zen",
+      "enabled": false,
+      "apiKey": ""
+    }
+  ]
+}
